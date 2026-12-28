@@ -1,0 +1,9 @@
+{
+  "id": "life-os-12weeks",
+  "name": "12WX | Life OS",
+  "version": "2.4.0",
+  "minAppVersion": "1.5.0",
+  "description": "Plan the day, track goals and capture ideas locally. Try guided templates offline or review and send a single optional OpenAI request.",
+  "author": "Life OS",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,11 @@
+data.json
+.env
+.env.*
+opencode.json
+PRODUCT-BRIEF.md
+qa-local/
+.browser-test-*/
+.web-qa-*/
+preview-*.html
+node_modules/
+*.log

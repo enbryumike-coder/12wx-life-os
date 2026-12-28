@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>12WX — Your Life, In Focus</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#142f42;--quiet:#526573;--line:#d6d9d4;--red:#b83618;--paper:#fffef9}
+body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:16px 0;border-bottom:1px solid var(--line)}
+header strong{font:bold 28px Arial;letter-spacing:-2px}
+header strong:before{content:"";display:inline-block;width:6px;height:21px;background:#e64921;transform:skew(-24deg);box-shadow:9px 0 #e64921;margin:0 18px 0 5px}
+nav{gap:4px}
+button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #9da9ac;border-radius:8px;min-height:44px;padding:8px 12px;max-width:100%}
+input,select{width:100%}
+button{cursor:pointer;font-size:14px;font-weight:650}
+button:hover{background:#e5edea}
+.plain{border:0;background:transparent}
+.primary{background:var(--ink);color:white;border-color:transparent}
+.primary:hover{background:#285370}
+:focus-visible{outline:3px solid #b63714;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.amount{font:normal 32px/1.1 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(42px,6vw,68px)}
+h2{font-size:30px}
+h3{font-size:23px}
+.intro{margin:32px 0 24px}
+.muted,small,footer{color:var(--quiet);font-size:14px}
+.tag{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#e3eef2;border:1px solid #c4d7df;border-radius:18px}
+.hero svg{position:absolute;right:0;bottom:0;width:61%;height:100%;z-index:-1}
+.copy{width:51%;padding:32px 0 32px 36px}
+.copy h2{font-size:clamp(34px,4vw,51px);margin:10px 0 24px}
+.segments{display:flex;gap:5px;margin:10px 0 18px;max-width:370px}
+.segments i{height:9px;background:#bacfd8;flex:1;border-radius:2px}
+.segments .full{background:#205879}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:18px 0 32px}
+section,.panel,dialog{background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:16px}
+section>.row:first-child{margin-bottom:14px}
+.item{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:7px 0}
+.item label{display:flex;align-items:center;gap:12px;flex:1;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:#1c5975}
+:checked+span{text-decoration:line-through;color:var(--quiet)}
+.item button{font-size:20px;min-width:44px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add button{flex:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.fields label,dialog label{font-size:14px;font-weight:600}
+.fields input,dialog input{margin-top:5px;font-size:16px}
+.amount{font-size:38px;font-variant-numeric:tabular-nums}
+.danger{color:var(--red)}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+.map{background:#edf3f3;border-radius:12px;margin:14px 0}
+.map svg{display:block;width:100%;max-height:220px}
+ol{padding-left:24px;margin-bottom:0}
+li{padding:5px}
+select{margin:8px 0 14px}
+blockquote{margin:18px 0;padding-left:18px;border-left:3px solid #e8542c;font:24px/1.4 Georgia,serif}
+dialog{width:min(450px,92%);color:inherit}
+dialog::backdrop{background:#10263788}
+dialog p,dialog label,dialog form>button{display:block;margin:16px 0}
+dialog form>button{width:100%;text-align:left}
+#tour{margin:10px 0 16px;border-left:5px solid #d54a24;scroll-margin:10px;background:#fff5e8;padding:14px}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);border-bottom:none;margin-bottom:30px}
+#storage{margin:8px 0}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}
+.hero svg{width:100%;height:auto;position:relative;display:block;margin-top:-5%}
+.copy{width:100%;padding:22px}
+.intro{margin:20px 0}
+section,.panel{padding:18px}
+header .muted{display:none}
+}
+@media(max-width:480px){
+header,nav{gap:0}
+nav button{padding:8px}
+.intro{align-items:start;flex-direction:column}
+.item{gap:2px}
+.item button{padding:6px}
+.fields{grid-template-columns:1fr}
+}
+</style>
+<header><div class="row"><strong>12WX</strong><span class="muted">Your Life, In Focus</span></div>
+<nav aria-label="Sample data"><button class="plain" id="reset">Reset</button><button id="export">Export sample ↓</button></nav></header>
+<main id="home">
+<noscript>Enable JavaScript to try the offline dashboard.</noscript>
+<div class="intro row"><div><h1>Today in focus</h1><p class="muted">Offline demo · Edits stay in this browser. Use fictional details only.</p></div>
+<button class="primary" id="start">Take the 2-minute tour →</button></div>
+<p class="muted" id="storage" role="status"></p>
+<div class="panel row" id="tour" hidden><div><div class="tag" id="step"></div><p id="hint"></p></div>
+<div class="tools"><button id="next" class="primary">Next →</button><button id="exit" class="plain">End tour</button></div></div>
+<article class="hero" id="summit">
+<div class="copy">
+<div class="tag">12-week goal</div><h2 id="title"></h2>
+<div id="progress" aria-live="polite"></div><div class="segments" aria-hidden="true" id="bar"></div>
+<div class="tools" style="justify-content:flex-start"><button class="primary" id="advance">Finish a week</button><button id="goal">Change goal</button><button id="undo" class="plain">Undo week</button></div>
+</div>
+<svg viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="mist"><stop stop-color="#e3eef2"/><stop offset="1" stop-color="#e3eef2" stop-opacity="0"/></linearGradient>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V5" stroke="#fff" stroke-opacity=".24" stroke-width="2"/></pattern>
+</defs>
+<circle cx="454" cy="121" r="77" fill="#ff6034"/>
+<path fill="#abcad6" d="M0 195L114 125 163 146 255 85 329 147 408 106 503 149 604 74 640 105V320H0Z"/>
+<path fill="#6a9cb3" d="M0 260L164 173 205 180 281 125 392 190 546 105 640 167V320H0Z"/>
+<path fill="#356989" d="M102 320L299 196 352 178 389 143 440 117 485 144 513 147 587 199 640 184V320Z"/>
+<path fill="url(#hatch)" d="M440 117L485 144 513 147 587 199 640 184V320H391L483 206 453 170Z"/>
+<path fill="#173d57" d="M0 275Q170 168 346 248T640 194V320H0Z"/>
+<path fill="#fff6dc" d="M165 320C203 272 464 280 402 245S369 203 426 183S394 150 440 117C400 151 488 167 431 187S338 207 418 242S295 292 241 320Z"/>
+<path stroke="#15374b" stroke-width="3" d="M440 118V65"/><path fill="#fff9e6" d="M442 66L483 77 442 88Z"/>
+<path d="M190 63l10 5 9-8m15-18 8 5 8-7m-83 42 7 3 6-6" stroke="#173d57" fill="none" stroke-width="2"/>
+<path fill="url(#mist)" d="M0 0H160V320H0Z"/>
+</svg>
+</article>
+<div class="grid">
+<section><div class="row" id="daily"><h2>Today’s tasks</h2><span id="taskCount" class="tag" role="status"></span></div>
+<div id="tasks"></div>
+<form class="add" id="addTask"><input aria-label="New task" placeholder="Add a small step" maxlength="80" required><button>+ Add</button></form>
+<hr>
+<div class="row"><h3>Daily habits</h3><small id="habitCount" role="status"></small></div>
+<div id="habits"></div>
+<form class="add" id="addHabit"><input aria-label="New habit" placeholder="Try a new habit" maxlength="80" required><button>+ Add</button></form>
+<p role="alert" id="listError" class="danger"></p></section>
+<section><div class="row" id="finance"><h2>Money today</h2><span class="tag">Sample USD</span></div>
+<div class="fields"><label>Income ($)<input inputmode="decimal" id="income" aria-describedby="moneyError"></label>
+<label>Expenses ($)<input inputmode="decimal" id="expenses" aria-describedby="moneyError"></label></div>
+<p id="moneyError" class="danger" role="alert"></p>
+<p class="muted">Income minus expenses</p><p class="amount" id="balance" role="status"></p>
+<hr>
+<h3 id="tips">Try a coach</h3><p class="muted">Local simulation · Written tips, not live AI.</p>
+<label for="coach" class="tag">Choose a style</label>
+<select id="coach"><option value="step">Small steps</option><option value="reflect">Reflection</option><option value="routine">Habit builder</option></select>
+<button id="ask">Suggest a next step →</button><blockquote id="answer" role="status" hidden></blockquote>
+</section>
+<section><div class="row" id="ideas"><h2>Catch a thought</h2></div>
+<form id="capture"><label for="thought">What could help with this goal?</label>
+<input id="thought" placeholder="Try a quieter route" required maxlength="100">
+<label for="topic">Connect it to</label>
+<select id="topic"><option>Planning</option><option>Energy</option><option>Learning</option></select>
+<button class="primary">Connect thought ↗</button></form>
+<p id="noteError" role="alert" class="danger"></p>
+<ol id="notes"></ol></section>
+<section><div class="row"><h2>Idea map</h2><small id="links" role="status"></small></div>
+<p class="muted">Each dot is a numbered thought. Follow its line to a topic.</p>
+<div class="map"><svg viewBox="0 0 320 180" id="plot" aria-hidden="true"></svg></div>
+<label for="filter">Explore connections</label><select id="filter"><option>All topics</option><option>Planning</option><option>Energy</option><option>Learning</option></select>
+<p id="detail" role="status"></p></section>
+</div>
+<footer><span>12WX — Your Life, In Focus</span><button id="contact">Discuss early access →</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"><h2 id="heading"></h2><p id="explain"></p>
+<form id="confirm"><div id="presets" class="tools"></div><label id="prompt"><span id="field"></span><input id="draft" required pattern=".*\S.*" maxlength="80"></label>
+<div class="tools"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div></form></dialog>
+<script id="core">
+'use strict';
+const key='12wx.sandbox.v1';
+const topics=['Planning','Energy','Learning'];
+const plans=[
+  ['Run my first 5K','Lay out running shoes','Walk and jog for 15 minutes','Map a park loop'],
+  ['Grow a kitchen garden','Choose two herbs','Find a sunny spot','Fill a seed tray'],
+  ['Sketch a picture book','Pick a setting','Draw a first scene','Sketch a cover']
+];
+function seed(plan=plans[0],weeks=4){
+  return {version:1,goal:plan[0],weeks,
+    tasks:plan.slice(1).map((text,i)=>({text,done:i===0 && weeks>0})),
+    habits:[{text:'Stretch for five minutes',done:true},{text:'Read before bed',done:false}],
+    income:12500,expenses:3675,coach:'step',
+    notes:[{text:'Leave a little time after lunch',topic:'Planning'},{text:'Take a short break outside',topic:'Energy'}]};
+}
+function textOK(t,max=80){
+  return typeof t==='string' && t.length>0 && t.length<=max && t.trim()===t && !/[\x00-\x1f\x7f]/.test(t);
+}
+function exact(o,keys){
+  return o!==null && typeof o==='object' && !Array.isArray(o) &&
+    Object.keys(o).length===keys.length && keys.every(k=>Object.hasOwn(o,k));
+}
+const bounded=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
+const listOK=a=>Array.isArray(a)&&a.length<=12&&a.every(r=>exact(r,['text','done'])&&textOK(r.text)&&typeof r.done==='boolean');
+function valid(s){
+  return exact(s,['version','goal','weeks','tasks','habits','income','expenses','coach','notes']) &&
+    s.version===1 && textOK(s.goal) && bounded(s.weeks,12) && listOK(s.tasks) && listOK(s.habits) &&
+    bounded(s.income,99999999) && bounded(s.expenses,99999999) && ['step','reflect','routine'].includes(s.coach) &&
+    Array.isArray(s.notes) && s.notes.length<=9 && s.notes.every(n=>exact(n,['text','topic'])&&textOK(n.text,100)&&topics.includes(n.topic));
+}
+function encode(s){
+  if(!valid(s)) throw Error('Invalid sample');
+  return JSON.stringify(s);
+}
+function load(store){
+  try{
+    const raw=store().getItem(key);
+    if(raw===null) return {state:seed(),message:''};
+    if(typeof raw==='string' && raw.length<=32000){
+      const state=JSON.parse(raw);
+      if(valid(state)) return {state,message:'Sample restored in this browser.'};
+    }
+  }catch(e){
+    if(!(e instanceof SyntaxError)) return {state:seed(),message:'Browser storage unavailable. Export to keep changes.'};
+  }
+  return {state:seed(),message:'Unreadable sample ignored. Starting with examples.'};
+}
+function write(store,s,reset=false){
+  const raw=encode(s);
+  try{
+    if(reset) store().removeItem(key);
+    else store().setItem(key,raw);
+    return reset?'Sample reset.':'Sample saved in this browser.';
+  }catch{
+    return 'Storage unavailable. Earlier data may remain. Export to keep this view.';
+  }
+}
+function cents(v){
+  if(typeof v!=='string'|| !/^\d{1,6}(?:\.\d{0,2})?$/.test(v)) return null;
+  const [whole,fraction='']=v.split('.');
+  return Number(whole)*100+Number(fraction.padEnd(2,'0'));
+}
+function changeGoal(s,plan){
+  const {goal,tasks}=seed(plan,0);
+  return {...s,goal,tasks,weeks:0,notes:[]};
+}
+function move(s,delta){
+  return {...s,weeks:Math.max(0,Math.min(12,s.weeks+delta))};
+}
+function stats(s){
+  return {percent:Math.round(s.weeks*100/12),balance:s.income-s.expenses,
+    tasks:s.tasks.filter(t=>t.done).length,habits:s.habits.filter(t=>t.done).length};
+}
+function graph(s,filter){
+  return s.notes.map((n,i)=>({...n,id:i+1,column:topics.indexOf(n.topic)}))
+    .filter(n=>!topics.includes(filter)||n.topic===filter);
+}
+function advice(s){
+  if(s.weeks===12) return 'All 12 weeks are complete. What would you keep for the next goal?';
+  if(s.coach==='reflect') return `Think about “${s.goal}”. What made it easier to show up this week?`;
+  const habit=s.coach==='routine';
+  const next=(habit?s.habits:s.tasks).find(t=>!t.done);
+  if(!next) return `No open ${habit?'habits':'tasks'}. What would you like to repeat tomorrow?`;
+  return habit?`After your next break, try this: ${next.text}.`:`Start with “${next.text}”. What could you do in five minutes?`;
+}
+</script>
+<script id="ui">
+'use strict';
+const $=id=>document.getElementById(id);
+const store=()=>window.localStorage;
+const initial=load(store);
+let state=initial.state;
+$('storage').textContent=initial.message;
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function commit(next,reset=false){
+  $('storage').textContent=write(store,next,reset);
+  state=next;
+  $('answer').hidden=true;
+}
+function totals(){
+  const t=stats(state);
+  $('balance').textContent=money.format(t.balance/100);
+  $('balance').classList.toggle('danger',t.balance<0);
+  $('taskCount').textContent=`${t.tasks} of ${state.tasks.length} done`;
+  $('habitCount').textContent=`${t.habits} of ${state.habits.length} done`;
+}
+function progress(){
+  $('title').textContent=state.goal;
+  $('progress').textContent=`${state.weeks} of 12 weeks · ${stats(state).percent}%${state.weeks===12?' · Goal complete!':''}`;
+  $('advance').hidden=state.weeks===12;
+  $('undo').hidden=!state.weeks;
+  $('bar').replaceChildren();
+  for(let i=0;i<12;i++){
+    const mark=document.createElement('i');
+    if(i<state.weeks) mark.className='full';
+    $('bar').append(mark);
+  }
+}
+for(const id of ['advance','undo']) $(id).onclick=()=>{
+  commit(move(state,id==='advance'?1:-1));progress();
+  if($(id).hidden) $(id==='advance'?'undo':'advance').focus();
+};
+function button(name,action,label=name){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=name;b.onclick=action;b.setAttribute('aria-label',label);
+  return b;
+}
+function modal(title,info,label,value,action){
+  $('heading').textContent=title;$('explain').textContent=info;
+  $('presets').replaceChildren();
+  $('prompt').hidden=$('draft').disabled=!label;
+  $('field').textContent=label;$('draft').value=value;
+  $('save').textContent=label?'Save':action?'Reset sample':'Done';
+  $('cancel').hidden=!action;
+  $('confirm').onsubmit=e=>{
+    e.preventDefault();
+    const v=$('draft').value.trim();
+    if(label&&!textOK(v)) return $('draft').focus();
+    $('modal').close();action?.(v);
+  };
+  $('modal').showModal();
+  if(label&&value) $('draft').focus();
+}
+$('cancel').onclick=()=>$('modal').close();
+function renderList(id){
+  $(id).replaceChildren();
+  state[id].forEach(({text,done},i)=>{
+    const row=document.createElement('div'),label=document.createElement('label');
+    const box=document.createElement('input'),span=document.createElement('span');
+    row.className='item';box.type='checkbox';box.checked=done;span.textContent=text;
+    function update(item){
+      const items=state[id].slice();
+      items.splice(i,1,...(item?[item]:[]));
+      commit({...state,[id]:items});totals();
+    }
+    box.onchange=()=>update({text,done:box.checked});
+    const edit=button('✎',()=>modal('Edit item','','Description',text,v=>{
+      update({text:v,done:box.checked});renderList(id);$(id).children[i].querySelector('button').focus();
+    }),`Edit ${text}`);
+    const remove=button('×',()=>{
+      update(null);renderList(id);
+      ($(id).children[i]?.querySelector('input')||$(id).nextElementSibling.querySelector('input')).focus();
+    },`Remove ${text}`);
+    edit.className=remove.className='plain';
+    label.append(box,span);row.append(label,edit,remove);$(id).append(row);
+  });
+}
+for(const [form,id] of [['addTask','tasks'],['addHabit','habits']]){
+  $(form).onsubmit=e=>{
+    e.preventDefault();
+    const input=$(form).querySelector('input'),text=input.value.trim();
+    if(!textOK(text)||state[id].length>=12){
+      $('listError').textContent=`Enter a short description. Limit: 12 ${id}.`;return;
+    }
+    $('listError').textContent='';
+    commit({...state,[id]:[...state[id],{text,done:false}]});
+    renderList(id);totals();input.value='';input.focus();
+  };
+}
+function validateMoney(){
+  const values={};
+  for(const id of ['income','expenses']){
+    values[id]=cents($(id).value);
+    $(id).setAttribute('aria-invalid',String(values[id]===null));
+  }
+  if(Object.values(values).includes(null)){
+    $('moneyError').textContent='Balance and export use the last valid amounts. Enter 0 to 999999.99, with no commas.';return;
+  }
+  $('moneyError').textContent='';commit({...state,...values});totals();
+}
+for(const id of ['income','expenses']) $(id).oninput=validateMoney;
+function draw(){
+  const nodes=graph(state,$('filter').value);
+  $('links').textContent=`${nodes.length} of ${state.notes.length} links`;
+  $('detail').textContent=nodes.map(n=>`${n.id}. ${n.text} (${n.topic})`).join(' · ')||'No thoughts here yet.';
+  const svg=$('plot');svg.replaceChildren();
+  function shape(tag,attrs,text=''){
+    const el=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    el.textContent=text;svg.append(el);
+  }
+  const x=i=>54+106*i;
+  nodes.forEach((n,i)=>{
+    const cx=160+(i-(nodes.length-1)/2)*35;
+    shape('line',{x1:x(n.column),y1:52,x2:cx,y2:141,stroke:'#467387','stroke-width':2});
+    shape('circle',{cx,cy:141,r:14,fill:'#b83618'});
+    shape('text',{x:cx,y:146,'text-anchor':'middle',fill:'white','font-size':14},n.id);
+  });
+  topics.forEach((t,i)=>{
+    shape('circle',{cx:x(i),cy:52,r:10,fill:'#142f42'});
+    shape('text',{x:x(i),y:27,'text-anchor':'middle',fill:'#142f42','font-size':14},t);
+  });
+}
+function notes(){
+  $('notes').replaceChildren();
+  state.notes.forEach((n,i)=>{
+    const li=document.createElement('li');li.textContent=`${n.text} · ${n.topic} `;
+    li.append(button('×',()=>{
+      commit({...state,notes:state.notes.filter((_,j)=>i!==j)});
+      $('noteError').textContent='';notes();$('thought').focus();
+    },`Remove thought ${i+1}`));
+    $('notes').append(li);
+  });
+  draw();
+}
+$('filter').onchange=draw;
+$('capture').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('thought').value.trim();
+  if(!textOK(text,100)||state.notes.length>=9){
+    $('noteError').textContent='Enter a thought. Remove one first if all nine spots are full.';return;
+  }
+  commit({...state,notes:[...state.notes,{text,topic:$('topic').value}]});
+  $('thought').value='';$('filter').selectedIndex=0;$('noteError').textContent='';notes();
+  $('plot').scrollIntoView({block:'nearest'});
+};
+$('coach').onchange=()=>commit({...state,coach:$('coach').value});
+$('ask').onclick=()=>{$('answer').hidden=false;$('answer').textContent=advice(state)};
+function render(){
+  progress();renderList('tasks');renderList('habits');totals();notes();
+  for(const id of ['income','expenses']){
+    $(id).value=(state[id]/100).toFixed(2);$(id).removeAttribute('aria-invalid');
+  }
+  $('coach').value=state.coach;
+  for(const id of ['listError','noteError','moneyError','answer']) $(id).textContent='';
+}
+$('goal').onclick=()=>{
+  function choose(plan){
+    commit(changeGoal(state,plan));$('filter').selectedIndex=0;render();
+  }
+  modal('Pick a 12-week goal','Starting fresh replaces weeks, tasks and thoughts. Money and habits stay.','Or write a fictional goal','',
+    v=>choose([v,'Write down the first step','Set aside 15 minutes','Try one small step']));
+  for(const p of plans) $('presets').append(button(p[0],()=>{$('modal').close();choose(p)}));
+  $('presets').firstElementChild.focus();
+};
+$('reset').onclick=()=>modal('Reset the sample?','Remove this browser’s saved demo and restore all examples. Downloads are separate.','','',()=>{
+  commit(seed(),true);
+  for(const f of document.forms) f.reset();
+  $('tour').hidden=true;render();
+});
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([encode(state)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='12wx-sample.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+$('contact').onclick=()=>modal('Discuss early access','Reply to whoever shared this demo with you. Try: “I’d like to test 12WX. Could we talk about how I plan my week?” Nothing is sent here.','','');
+const steps=[
+  ['summit','Select “Change goal” to pick or write one. Finish a week to move the bar.'],
+  ['daily','Check a task and a habit. Use the pencil to change the wording.'],
+  ['finance','Try 20 in expenses. Watch the balance change.'],
+  ['ideas','Connect a thought to Energy. Find its number on the map.'],
+  ['tips','Pick a coaching style and ask for a suggestion.'],
+  ['home','Use the buttons above to export a copy or reset.']
+];
+let step=0;
+function guide(){
+  $(steps[step][0]).before($('tour'));
+  $('tour').hidden=false;$('step').textContent=`Tour · ${step+1} / ${steps.length}`;
+  $('hint').textContent=steps[step][1];$('next').textContent=step===steps.length-1?'Finish':'Next →';
+  $('next').focus({preventScroll:true});
+  if(step===steps.length-1) window.scrollTo(0,0);
+  else $('tour').scrollIntoView({block:'start'});
+}
+$('start').onclick=()=>{step=0;guide();$('next').focus()};
+$('exit').onclick=()=>{$('tour').hidden=true;$('start').focus()};
+$('next').onclick=()=>{if(++step===steps.length) $('exit').click();else guide()};
+render();
+</script>
+</html>

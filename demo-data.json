@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Ася Кедрова"
+  },
+  "entries": [
+    {
+      "id": "m1",
+      "type": "money",
+      "title": "Остаток на карте",
+      "source": "Учебная выписка",
+      "at": "2025-12-28T08:00:00.000Z",
+      "kind": "balance",
+      "amount": 42500,
+      "currency": "RUB",
+      "lower": false
+    },
+    {
+      "id": "m2",
+      "type": "money",
+      "title": "Оплата иллюстрации",
+      "source": "Учебная выписка",
+      "at": "2025-12-27T09:00:00.000Z",
+      "kind": "income",
+      "amount": 15000,
+      "currency": "RUB",
+      "lower": false
+    },
+    {
+      "id": "m3",
+      "type": "money",
+      "title": "Продукты на неделю",
+      "source": "Учебный чек",
+      "at": "2025-12-27T15:00:00.000Z",
+      "kind": "expense",
+      "amount": 3200,
+      "currency": "RUB",
+      "lower": false
+    },
+    {
+      "id": "m4",
+      "type": "money",
+      "title": "Аванс за обложку",
+      "source": "План поступлений",
+      "at": "2025-12-26T12:00:00.000Z",
+      "kind": "planned",
+      "amount": 250,
+      "currency": "USD",
+      "lower": false
+    },
+    {
+      "id": "m5",
+      "type": "money",
+      "title": "Неоплаченный счёт за макет",
+      "source": "Учебный счёт",
+      "at": "2025-12-25T10:00:00.000Z",
+      "kind": "receivable",
+      "amount": 8500,
+      "currency": "INR",
+      "lower": false
+    },
+    {
+      "id": "m6",
+      "type": "money",
+      "title": "Аренда мастерской за январь",
+      "source": "План расходов",
+      "at": "2025-12-26T10:00:00.000Z",
+      "kind": "obligation",
+      "amount": 12000,
+      "currency": "RUB",
+      "lower": false
+    },
+    {
+      "id": "m7",
+      "type": "money",
+      "title": "Долг за оборудование",
+      "source": "Предварительная оценка",
+      "at": "2025-12-25T08:00:00.000Z",
+      "kind": "debt",
+      "amount": 18000,
+      "currency": "RUB",
+      "lower": true
+    },
+    {
+      "id": "m8",
+      "type": "money",
+      "title": "Продажа набора кистей",
+      "source": "Учебная выписка",
+      "at": "2025-12-27T14:00:00.000Z",
+      "kind": "income",
+      "amount": 35,
+      "currency": "USD",
+      "lower": false
+    },
+    {
+      "id": "n1",
+      "type": "need",
+      "title": "Энергия",
+      "source": "Утренняя самооценка",
+      "at": "2025-12-28T07:00:00.000Z",
+      "score": 8
+    },
+    {
+      "id": "n2",
+      "type": "need",
+      "title": "Движение",
+      "source": "Утренняя самооценка",
+      "at": "2025-12-28T07:01:00.000Z",
+      "score": 4
+    },
+    {
+      "id": "n3",
+      "type": "need",
+      "title": "Отдых",
+      "source": "Утренняя самооценка",
+      "at": "2025-12-28T07:02:00.000Z",
+      "score": 6
+    },
+    {
+      "id": "s1",
+      "type": "skill",
+      "title": "Акварель",
+      "source": "Самооценка",
+      "at": "2025-12-24T17:00:00.000Z",
+      "score": 7,
+      "verified": false
+    },
+    {
+      "id": "s2",
+      "type": "skill",
+      "title": "Типографика",
+      "source": "Учебный сертификат по типографике",
+      "sourceNote": "Notes/Test.md",
+      "at": "2025-12-22T10:00:00.000Z",
+      "score": null,
+      "verified": true
+    },
+    {
+      "id": "g1",
+      "type": "goal",
+      "title": "Подготовить мини-выставку",
+      "source": "План на двенадцать недель",
+      "at": "2025-12-27T18:00:00.000Z",
+      "steps": [
+        {
+          "title": "Отобрать работы",
+          "done": true
+        },
+        {
+          "title": "Напечатать афишу",
+          "done": false
+        },
+        {
+          "title": "Развесить картины",
+          "done": false
+        }
+      ],
+      "current": 1,
+      "target": 3
+    },
+    {
+      "id": "g2",
+      "type": "goal",
+      "title": "Нарисовать двадцать этюдов",
+      "source": "Дневник практики",
+      "at": "2025-12-28T09:30:00.000Z",
+      "steps": [],
+      "current": 7,
+      "target": 20
+    },
+    {
+      "id": "q1",
+      "type": "quest",
+      "title": "Нарисовать утренний этюд",
+      "source": "План дня",
+      "at": "2025-12-28T07:10:00.000Z",
+      "day": "2025-12-28",
+      "completed": "2025-12-28T09:30:00.000Z"
+    },
+    {
+      "id": "q2",
+      "type": "quest",
+      "title": "Уточнить сроки печати афиши",
+      "source": "План дня",
+      "at": "2025-12-28T07:11:00.000Z",
+      "day": "2025-12-28",
+      "completed": null
+    },
+    {
+      "id": "j1",
+      "type": "journal",
+      "title": "Сегодня рисовал у окна. В утреннем свете удалось передать цвет снега.",
+      "source": "Личный дневник",
+      "at": "2025-12-28T09:35:00.000Z"
+    },
+    {
+      "id": "c1",
+      "type": "contact",
+      "title": "Мира Веточкина",
+      "source": "Ручная оценка",
+      "at": "2025-12-27T16:00:00.000Z",
+      "key": "demo-a",
+      "score": 9,
+      "note": "Вместе готовим выставку.",
+      "favorite": true,
+      "hidden": false
+    },
+    {
+      "id": "c2",
+      "type": "contact",
+      "title": "Семён Листопадов",
+      "source": "Ручная запись",
+      "at": "2025-12-26T13:00:00.000Z",
+      "key": "demo-b",
+      "score": null,
+      "note": "Познакомились на пленэре.",
+      "favorite": false,
+      "hidden": true
+    },
+    {
+      "id": "b1",
+      "type": "book",
+      "title": "Свет на мокром асфальте",
+      "author": "Нина Ветрова",
+      "status": "reading",
+      "page": 84,
+      "pages": 210,
+      "rating": null,
+      "notes": "Попробовать смешивать краски для отражений прямо на бумаге.",
+      "source": "Дневник мастерской",
+      "sourceNote": "Notes/Test.md",
+      "at": "2025-12-28T16:20:00.000Z"
+    },
+    {
+      "id": "b2",
+      "type": "book",
+      "title": "Атлас тихих дворов",
+      "author": "Яков Вереск",
+      "status": "want",
+      "page": null,
+      "pages": null,
+      "rating": null,
+      "notes": "Взять в библиотеке перед следующим пленэром.",
+      "source": "Список книжного клуба",
+      "at": "2025-12-27T11:30:00.000Z"
+    },
+    {
+      "id": "b3",
+      "type": "book",
+      "title": "Город в двух цветах",
+      "author": "Алла Липовая",
+      "status": "finished",
+      "page": 192,
+      "pages": 192,
+      "rating": 9,
+      "notes": "Особенно пригодились упражнения с тенью и силуэтом.",
+      "source": "Читательский дневник",
+      "at": "2025-12-24T18:10:00.000Z"
+    },
+    {
+      "id": "b4",
+      "type": "book",
+      "title": "Письма из типографии",
+      "author": "Борис Льнов",
+      "status": "reading",
+      "page": 36,
+      "pages": null,
+      "rating": null,
+      "notes": "",
+      "source": "Электронная закладка",
+      "at": "2025-12-26T07:45:00.000Z"
+    },
+    {
+      "id": "b5",
+      "type": "book",
+      "title": "Бумажные берега",
+      "author": "Нина Ветрова",
+      "status": "finished",
+      "page": null,
+      "pages": 160,
+      "rating": 7,
+      "notes": "Вернуться к главе о фактуре бумаги.",
+      "source": "Читательский дневник",
+      "at": "2025-12-22T14:05:00.000Z"
+    }
+  ],
+  "history": []
+}
