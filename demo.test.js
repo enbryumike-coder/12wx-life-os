@@ -82,7 +82,10 @@ test('coach uses current sample only and is deterministic',()=>{
 });
 test('self contained offline policy, no remote assets, unsafe HTML sinks or network APIs',()=>{
   assert.match(html,/default-src 'none'.*connect-src 'none'.*form-action 'none'/);
-  assert.doesNotMatch(html,/\b(src|href|action)\s*=\s*["']|@import|https?:|fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|innerHTML|document\.write|eval\(/i);
+  const approvedLink = '<a href="https://alphashot.com/products/12wx" target="_blank" rel="noopener noreferrer" aria-label="Find 12WX on AlphaShot">';
+  assert.equal(html.split(approvedLink).length,2,"exactly one explicit outbound link");
+  assert.ok(html.includes('<footer>') && html.indexOf(approvedLink)>html.indexOf('<footer>') && html.indexOf(approvedLink)<html.indexOf('</footer>'));
+  assert.doesNotMatch(html.replace(approvedLink,"<a>"),/\b(src|href|action)\s*=\s*["']|@import|https?:|fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|innerHTML|document\.write|eval\(/i);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
   for(const [,id] of source('ui').matchAll(/\$\('([^']+)'\)/g)) assert.ok(ids.includes(id),id);
