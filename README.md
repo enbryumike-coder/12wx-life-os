@@ -10,7 +10,7 @@ Running your first 5K might take twelve weeks. Today, you have fifteen minutes.
 
 12WX keeps the goal in sight while you choose what to do with that time. Check off a short walk and jog, keep a running list of ideas and mark each week as you finish it.
 
-**Follow development:** [12WX on Telegram](https://t.me/the12wx).
+**Follow development:** [12WX on Telegram](https://t.me/the12wx) · [Instagram](https://www.instagram.com/the12weekx/).
 
 **Try it offline.** Save [index.html](index.html) to your device and open it in a browser. On GitHub, use **Download raw file** on the file page. That one file is the entire English demo. No account, installation or internet connection needed once you have it.
 
@@ -42,7 +42,7 @@ Want a different example? **Change goal** replaces the tasks, thoughts and weekl
 
 ## Where your information goes
 
-**Web demo.** No tracking or automatic external requests. The optional AlphaShot link only opens an external site when clicked. The browser stores edits locally without encryption. Some browsers forget changes to local files when you close the page. **Export sample** saves your last valid entries as `12wx-sample.json`, excluding unsent thoughts and coaching replies. There’s no import feature. Reset won’t delete downloaded copies.
+**Web demo.** No tracking or automatic external requests. The optional AlphaShot and Instagram links only open external sites when clicked. The browser stores edits locally without encryption. Some browsers forget changes to local files when you close the page. **Export sample** saves your last valid entries as `12wx-sample.json`, excluding unsent thoughts and coaching replies. There’s no import feature. Reset won’t delete downloaded copies.
 
 **Obsidian.** The plugin can read local reports and write data and notes in your vault. It doesn’t encrypt them or send them to a provider by default. Check your own vault sync and backup settings separately.
 
