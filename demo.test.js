@@ -121,6 +121,36 @@ function page(){
   return {el:elements,m,download,read:()=>api.load(()=>m).state};
 }
 const submit=form=>form.onsubmit({preventDefault(){}});
+test('README starts with the live demo and demonstrates the real 5K transition',()=>{
+  const readme=fs.readFileSync('README.md','utf8');
+  assert.equal(readme.match(/\]\(([^)]+)\)/)[1],'https://enbryumike-coder.github.io/12wx-life-os/');
+  const s=api.seed();
+  assert.equal(s.goal,'Run my first 5K');
+  assert.equal(s.weeks,4);
+  assert.equal(api.key,'12wx.sandbox.v1');
+  const example=readme.split('## Try it offline')[0];
+  for(const text of ['Walk and jog for 15 minutes','Map a park loop']){
+    assert.ok(example.includes(text));
+    assert.ok(api.advice(s).includes(text));
+    s.tasks.find(t=>!t.done).done=true;
+  }
+  assert.match(api.advice(s),/No open tasks/);
+});
+test('goal replacement preserves habits, coach and money but never carries the old suggestion',()=>{
+  const {el,read}=page();
+  el.income.value='52.73';el.income.oninput();
+  el.coach.value='routine';el.coach.onchange();
+  const before=read();
+  el.ask.click();assert.equal(el.answer.hidden,false);
+  el.goal.click();el.presets.children[2].click();
+  assert.equal(el.answer.hidden,true);
+  const after=read();
+  for(const key of ['habits','coach','income','expenses']) assert.deepEqual(after[key],before[key]);
+  assert.equal(after.weeks,0);assert.equal(after.notes.length,0);
+  assert.equal(after.tasks[0].text,'Pick a setting');
+  el.coach.value='step';el.coach.onchange();el.ask.click();
+  assert.match(el.answer.textContent,/Pick a setting/);
+});
 test('download handler prepares only validated JSON, ignores invalid drafts and releases URL',async()=>{
   const {el,download,read}=page();
   el.income.value='1.02';el.income.oninput();

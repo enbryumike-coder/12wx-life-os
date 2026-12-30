@@ -1,35 +1,32 @@
-<p align="center"><img src="assets/12wx-avatar.png" alt="12WX Small Steps: twelve months in four chapters with a staircase in the center" width="132"></p>
+# 12WX — One goal. Twelve weeks. What fits today?
 
-# 12WX - Small steps. A better year.
+**[Open the free English browser demo](https://enbryumike-coder.github.io/12wx-life-os/)** · No account or installation required. Use fictional data only.
 
-**Plan 12 weeks, one week at a time.**
+Try one sample day with your first 5K in mind. Check off a walk and jog, then ask what’s next. The suggestion changes to **“Map a park loop”** while weekly progress stays at **4/12**.
 
-The brand marks twelve calendar months in four chapters: **Reset, Build, Grow, Reflect.** Each chapter contains three months; a 12-week planning cycle leaves room for review and rest. This annual story is the design direction, not an additional feature of the current preview.
+## Try the 5K example
 
-Running your first 5K might take twelve weeks. Today, you have fifteen minutes.
+Start with a fresh **Run my first 5K** sample. One of three tasks is already done. If you’ve edited the sample before, **Reset** asks for confirmation before replacing your edits with the original example.
 
-12WX keeps the goal in sight while you choose what to do with that time. Check off a short walk and jog, keep a running list of ideas and mark each week as you finish it.
+1. With **Small steps** selected, choose **Suggest a next step**. You’ll see “Walk and jog for 15 minutes”.
+2. Check off **Walk and jog for 15 minutes** in the task list. Choose **Suggest a next step** again. You’ll see “Map a park loop”. Two of three tasks are now done.
+3. **Mark weeks manually.** Choose **Finish a week** to move from 4/12 to 5/12, then **Undo week** to return to 4/12.
 
-**Follow development:** [12WX on Telegram](https://t.me/the12wx) · [Instagram](https://www.instagram.com/the12weekx/).
+**Small steps** picks the first unfinished task using a local rule. There’s no live AI in the web demo. **Change goal** replaces the sample’s tasks, thoughts and weekly progress.
 
-**Try it offline.** Save [index.html](index.html) to your device and open it in a browser. On GitHub, use **Download raw file** on the file page. That one file is the entire English demo. No account, installation or internet connection needed once you have it.
+The browser stores edits locally without encryption. Use fictional details even when working offline.
 
-![12WX web demo: four weeks into a first 5K, with running shoes laid out and a 15-minute walk and jog next on the list](assets/dashboard-desktop.png)
+![12WX sample day: next task, 12-week progress, daily task list and suggested next step](assets/dashboard-focus.png)
 
-[Full dashboard](assets/dashboard-full.png) · [Narrow browser view (390 px)](assets/dashboard-mobile.png) · [Product brief](PRODUCT-ONE-PAGER.md)
+[Mobile view (360 px)](assets/dashboard-focus-mobile.png). These captures show the fictional first 5K example.
 
-## Try it in two minutes
+## Try it offline
 
-Start with **Run my first 5K**, the example shown above. Use fictional details only.
-
-1. **Pick the next task.** Under **Try a coach**, leave **Small steps** selected and choose **Suggest a next step**. It picks the first unfinished task: “Walk and jog for 15 minutes”.
-2. **Check it off.** Ask again. Now you’ll see “Map a park loop”. The suggestions follow simple rules on your device. There’s no live AI in the demo.
-3. **Look back at the goal.** You’ve finished two of today’s three tasks, but you’re still at four weeks. Choose **Finish a week** to mark week five, then **Undo week** to go back.
-4. **Save an idea for later.** Type “Which park paths have shade?”, choose **Learning** and select **Connect thought**. Filter the map by **Learning** to find it again.
-
-Want a different example? **Change goal** replaces the tasks, thoughts and weekly progress. **Reset** asks before restoring the original sample.
+Open [index.html](index.html) on GitHub, choose **Download raw file**, then open the saved file in a browser. That single file contains the English demo and works without an internet connection.
 
 ## What’s available today?
+
+The separate Obsidian preview doesn’t sync with the web demo.
 
 | | English web demo | Separate Obsidian plugin |
 | --- | --- | --- |
@@ -38,19 +35,19 @@ Want a different example? **Change goal** replaces the tasks, thoughts and weekl
 | Language | English | Russian dashboard; English Agents panel |
 | Guidance | Built-in prompts | Local templates by default; optional paid provider connection, unverified live |
 
-**The two do not sync.** The plugin is a working preview, not a finished international edition. Deeper analysis across weeks is a direction for a future full edition. It hasn’t been validated.
-
 ## Where your information goes
 
-**Web demo.** No tracking or automatic external requests. The optional AlphaShot and Instagram links only open external sites when clicked. The browser stores edits locally without encryption. Some browsers forget changes to local files when you close the page. **Export sample** saves your last valid entries as `12wx-sample.json`, excluding unsent thoughts and coaching replies. There’s no import feature. Reset won’t delete downloaded copies.
+**Web demo.** GitHub Pages may log requests when you load the hosted page. The demo itself has no built-in tracking and makes no automatic external requests after loading. Following an external link opens another site. Edits in browser storage (`localStorage`) are unencrypted and can be lost, especially when opening a local file.
+
+**Export sample** downloads your last valid entries as `12wx-sample.json`. It excludes unsent thoughts and coaching replies. There’s no import feature, so you can’t restore the sample from this file. **Reset** leaves downloaded copies on your device.
 
 **Obsidian.** The plugin can read local reports and write data and notes in your vault. It doesn’t encrypt them or send them to a provider by default. Check your own vault sync and backup settings separately.
 
 In **Agents**, leave **Local demo** selected for offline use. The optional OpenAI mode requires a separate setup. Confirming a preview sends the reviewed request to OpenAI and may incur charges, even on timeout. Don’t enter sensitive information.
 
-## What’s been tested
+## Historical test results
 
-Results recorded on **28 December 2026** in the [QA report](QA.md) and [stress report](STRESS-QA.md):
+The [QA report](QA.md) and [stress report](STRESS-QA.md) recorded these results on **28 December 2026**. They apply only to the versions tested then.
 
 | Environment | Recorded result |
 | --- | --- |
@@ -71,4 +68,10 @@ Skip this if you only want the browser demo. For the plugin, use **Obsidian 1.5.
 
 [Dashboard guide (Russian)](docs/guide-ru.md) · [Test matrix](TEST-MATRIX.md)
 
-This is a preview package for evaluation. Commercial licensing, pricing and support terms are still open.
+## Feedback
+
+Which step was unclear: finding the next task, finishing a week or saving the sample? Please leave personal notes out of feedback.
+
+**Project:** [GitHub](https://github.com/enbryumike-coder/12wx-life-os) · [Telegram](https://t.me/the12wx) · [Instagram](https://www.instagram.com/the12weekx/).
+
+This is a preview. Licensing, pricing and support remain undecided.
